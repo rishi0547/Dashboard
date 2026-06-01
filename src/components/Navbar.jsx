@@ -14,6 +14,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function ThemeDropdown() {
   const [mounted, setMounted] = React.useState(false);
@@ -87,7 +89,9 @@ export function AvatarDropdown() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" asChild>
+            <Link href="/login">Log out</Link>
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -95,6 +99,12 @@ export function AvatarDropdown() {
 }
 
 const Navbar = () => {
+  const pathname = usePathname();
+
+  if (pathname === "/login") {
+    return null;
+  }
+
   return (
     <nav className="sticky top-0 z-50 flex items-center justify-between border-b bg-background px-4 py-3">
       <div className="flex items-center gap-4">
